@@ -34,6 +34,15 @@ export function DataTableToolbar<TData>({
   data,
 }: DataTableToolbarProps<TData>) {
   const isFiltered = table.getState().columnFilters.length > 0;
+  const years = Array.from(
+    new Set(
+      data
+        .map((item) => String(item.tahun))
+        .filter((year) => year !== "undefined" && year !== "null"),
+    ),
+  )
+    .sort((a, b) => Number(b) - Number(a))
+    .map((year) => ({ value: year, label: year }));
 
   const handleExportPDF = async () => {
     const doc = new jsPDF();
@@ -90,6 +99,13 @@ export function DataTableToolbar<TData>({
             column={table.getColumn("semester")}
             title="Semester"
             options={semesters}
+          />
+        )}
+        {table.getColumn("tahun") && years.length > 0 && (
+          <DataTableFacetedFilter
+            column={table.getColumn("tahun")}
+            title="Tahun"
+            options={years}
           />
         )}
         {isFiltered && (

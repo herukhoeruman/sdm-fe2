@@ -124,6 +124,9 @@ export const columns: ColumnDef<EmployeeSumResponse>[] = [
     cell: ({ row }) => {
       return <div className="text-center">{row.getValue("tahun")}</div>;
     },
+    filterFn: (row, id, value: string[]) => {
+      return value.includes(String(row.getValue(id)));
+    },
   },
   {
     accessorKey: "semester",
