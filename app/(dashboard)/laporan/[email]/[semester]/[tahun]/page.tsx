@@ -18,8 +18,10 @@ const EmailPage = ({
 }: {
   params: { email: string; semester: string; tahun: string };
 }) => {
+  const email = decodeURIComponent(params.email);
+
   const { data = [] } = useGetEmployeeDetailQuery({
-    email: params.email,
+    email: email,
     tahun: params.tahun,
     semester: params.semester,
   });
